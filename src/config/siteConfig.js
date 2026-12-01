@@ -1,31 +1,23 @@
 import { reactive } from 'vue'
 import { originSuffix } from '../composables/useOrigin.js'
 
-// ═════════════════════════════════════════════════════════════════════════
-// Conteúdo reunido de:
-//   • https://mfsolucoes.com/  (site antigo: telefone, e-mails, CNPJ, áreas, dica de contratos)
-//   • Bio do Instagram (especialidades, slogan e os dois endereços)
-//   • Logo (paleta: azul-marinho, prata e azul vivo)
-//
-// ⚠ ITENS MARCADOS COM "CONFIRMAR" não constavam nas fontes e precisam ser
-//   preenchidos/validados pelo escritório antes de publicar.
-// ═════════════════════════════════════════════════════════════════════════
+
 
 export const siteConfig = reactive({
   brand: {
-    officeName: 'MF Soluções',
-    shortName: 'MF Soluções',
-    professionalName: 'Marcos Ferreira',
-    oab: '', // CONFIRMAR: número da OAB do Dr. Marcos Ferreira (não consta no site nem na bio)
-    logo: '/LogoPng05.png', // CONFIRMAR: salvar a logo enviada em /public/logo-mf.png
-    initials: 'MF',
-    favicon: '/LogoPng05.png',
+    officeName: 'Benedito R. Dias',
+    shortName: 'Benedito R. Dias ',
+    professionalName: 'Benedito Ribeiro Dias',
+    oab: 'OAB/SP 544.279',
+    logo: '/LogoPng06.png', // CONFIRMAR: salvar a logo do Dr. Benedito em /public e ajustar o caminho
+    initials: 'BD',
+    favicon: '/LogoPng06.png', // CONFIRMAR: trocar pelo favicon do novo cliente
     developer: 'Kallebe Max',
   },
 
-  // Paleta tirada da logo: fundo azul-marinho, letras em prata e detalhes em azul vivo.
+  // CONFIRMAR: paleta mantida do projeto anterior. Ajustar às cores da logo do novo cliente.
   theme: {
-    primary: '#0B1F3F',
+    primary: '#596d8f',
     primaryDark: '#050E1F',
     secondary: '#2F7FD8',
     accent: '#C9CED6',
@@ -35,38 +27,36 @@ export const siteConfig = reactive({
   },
 
   hero: {
-    eyebrow: 'MF Soluções | Jurídico',
-    title: 'Precisando proteger seus direitos financeiros?',
-    highlight: 'direitos financeiros',
-    subtitle: 'Especialistas em Direito Bancário, Previdenciário e Agrário, com ética, agilidade e eficiência. Soluções inteligentes para problemas reais.',
+    eyebrow: 'Benedito Ribeiro Dias | Advocacia',
+    title: 'Precisando proteger os seus direitos?',
+    highlight: 'seus direitos',
+    subtitle: 'Atuação em Direito do Trabalho, Família, Civil e Saúde, com ética, transparência e orientação clara. Atendimento em Itanhaém e região da Baixada Santista.',
     video: '/IMG-VIDEOS/Teste.mp4', // CONFIRMAR: trocar pelo vídeo do escritório
     backgroundImage: '/media/Banner3.png', // CONFIRMAR: trocar pela imagem do novo site
-    ctaLabel: 'Fale com um especialista agora',
+    ctaLabel: 'Fale com o advogado agora',
     highlights: [
-      'Bancário, Previdenciário e Agrário',
-      'Ética, agilidade e eficiência',
-      'Escritórios na Barra da Tijuca e em Sepetiba',
+      'Trabalho, Família, Civil e Saúde',
+      'Ética, transparência e linguagem clara',
+      'Atendimento em Itanhaém e Baixada Santista',
     ],
   },
 
   contact: {
-    // Telefone/WhatsApp do site antigo: (21) 99451-7621.
-    phone: '(21) 99451-7621',
-    phoneRaw: '5521994517621',
-    whatsapp: '5521994517621',
-    whatsappMessage: 'Olá, vim pelo site e preciso de orientação jurídica com a MF Soluções.',
-    // Outros e-mails do site antigo: suporte@mfsolucoes.com e comercial@mfsolucoes.com
-    email: 'contato@mfsolucoes.com',
-    // Dois escritórios (bio do Instagram). O primeiro é usado como endereço principal.
-    address: 'Avenida das Américas, 4200, bloco C1, sala 305, Barra da Tijuca | Estrada de Sepetiba, 5.615, sala 4, Sepetiba',
-    city: 'Rio de Janeiro/RJ',
-    zipCode: '23535-450', // CONFIRMAR: CEP da bio (23535-450 parece ser o de Sepetiba; falta o da Barra da Tijuca)
+    phone: '(13) 99753-7893',
+    phoneRaw: '5513997537893',
+    whatsapp: '5513997537893',
+    whatsappMessage: 'Olá, vim pelo site e preciso de orientação jurídica com o Dr. Benedito Ribeiro Dias.',
+    email: '', // CONFIRMAR: e-mail do escritório
+    // CONFIRMAR: endereço provisório (exemplo na região central de Itanhaém). Trocar pelo real.
+    address: 'Avenida Condessa de Vimieiro, 1000, sala 1, Centro, Itanhaém/SP',
+    city: 'Itanhaém/SP',
+    zipCode: '11740-000', // CONFIRMAR: CEP exato do endereço
     businessHours: '', // CONFIRMAR
     emergencyPhone: '',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Avenida+das+Americas+4200+Barra+da+Tijuca+Rio+de+Janeiro+RJ',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Avenida+Condessa+de+Vimieiro+1000+Itanhaem+SP',
     mapZoom: 16,
-    latitude: -23.0003, // CONFIRMAR: coordenadas aproximadas da Barra da Tijuca
-    longitude: -43.3660,
+    latitude: -24.1830, // CONFIRMAR: coordenadas aproximadas do centro de Itanhaém
+    longitude: -46.7890,
   },
 
   booking: {
@@ -78,60 +68,61 @@ export const siteConfig = reactive({
   // pelo advogado. Revise e mude para true (com reviewedBy/reviewedAt) para publicar.
   documentChecklists: [
     {
-      area: 'Litígio bancário',
+      area: 'Direito do trabalho',
       approved: false,
       reviewedBy: '',
       reviewedAt: '',
       items: [
         'Documento de identificação com foto e CPF',
-        'Contrato bancário completo (empréstimo, financiamento, cartão ou cheque especial)',
-        'Extratos, boletos e comprovantes de pagamento',
-        'Prints de simulações, conversas de WhatsApp e e-mails com o banco',
+        'Carteira de trabalho (física ou digital) e contrato de trabalho, se houver',
+        'Holerites, extratos do FGTS e termo de rescisão',
+        'Conversas, e-mails e demais provas relacionadas ao caso',
       ],
     },
     {
-      area: 'Direito previdenciário',
+      area: 'Direito de família',
       approved: false,
       reviewedBy: '',
       reviewedAt: '',
       items: [
         'Documento de identificação com foto e CPF',
-        'Extrato do CNIS e carteira de trabalho, se tiver',
-        'Carta de concessão ou de indeferimento do INSS, se houver',
-        'Laudos e relatórios médicos, quando o caso envolver saúde',
+        'Certidão de casamento, nascimento dos filhos ou declaração de união estável',
+        'Comprovantes de renda e de despesas dos filhos, quando o tema for pensão',
+        'Documentos de bens (imóveis, veículos, contas), quando o tema for partilha ou inventário',
       ],
     },
     {
-      area: 'Direito agrário',
-      approved: false,
-      reviewedBy: '',
-      reviewedAt: '',
-      items: [
-        'Documento de identificação e CPF/CNPJ do produtor',
-        'Documentos da propriedade (matrícula, CAR, ITR ou contrato de arrendamento)',
-        'Cédulas, contratos de crédito rural e comprovantes de pagamento',
-        'Notificações e cobranças recebidas',
-      ],
-    },
-    {
-      area: 'Direito criminal',
-      approved: false,
-      reviewedBy: '',
-      reviewedAt: '',
-      items: [
-        'Documento de identificação de quem está fazendo o contato',
-        'Intimações, citações, boletim de ocorrência ou decisões recebidas',
-        'Número do processo ou do inquérito, se houver',
-      ],
-    },
-    {
-      area: 'Consultoria e estratégia processual',
+      area: 'Direito civil',
       approved: false,
       reviewedBy: '',
       reviewedAt: '',
       items: [
         'Documento de identificação com foto e CPF/CNPJ',
-        'Contratos, notificações e demais documentos relacionados ao caso',
+        'Contratos, recibos, notas fiscais e comprovantes de pagamento',
+        'Conversas, e-mails e notificações recebidas',
+        'Número de processos já em andamento, se houver',
+      ],
+    },
+    {
+      area: 'Direito à saúde',
+      approved: false,
+      reviewedBy: '',
+      reviewedAt: '',
+      items: [
+        'Documento de identificação com foto e CPF',
+        'Laudos, receitas e relatório médico com o pedido do tratamento',
+        'Contrato ou carteirinha do plano de saúde, se houver',
+        'Negativa do plano ou do serviço de saúde, de preferência por escrito, e protocolos de atendimento',
+      ],
+    },
+    {
+      area: 'Consultoria e contratos',
+      approved: false,
+      reviewedBy: '',
+      reviewedAt: '',
+      items: [
+        'Documento de identificação com foto e CPF/CNPJ',
+        'Contratos, editais, notificações e demais documentos relacionados ao caso',
         'Número de processos já em andamento, se houver',
       ],
     },
@@ -150,17 +141,19 @@ export const siteConfig = reactive({
 
   professionalProfiles: [
     {
-      slug: 'marcos-ferreira',
-      registration: '', // CONFIRMAR: OAB
-      education: [], // CONFIRMAR: formação, especializações
-      areas: [
-        'Direito bancário',
-        'Direito previdenciário',
-        'Direito agrário',
-        'Direito criminal',
+      slug: 'benedito-ribeiro-dias',
+      registration: 'OAB/SP 544.279',
+      education: [
+        'Graduado em Direito pela ESAMC Santos',
       ],
-      biography: 'Marcos Ferreira é presidente e advogado líder da MF Soluções, escritório com atuação em Direito Bancário, Previdenciário e Agrário, e também em Direito Criminal. Defende que uma defesa eficaz transforma disputas complexas em resoluções claras, capacitando os clientes em cada etapa.',
-      email: 'contato@mfsolucoes.com',
+      areas: [
+        'Direito do trabalho',
+        'Direito de família',
+        'Direito civil',
+        'Direito à saúde',
+      ],
+      biography: 'Benedito Ribeiro Dias é advogado, com mais de 18 anos de experiência em gestão empresarial, contratos, licitações, negociação estratégica e consultoria corporativa. Atua com ética e transparência, buscando soluções seguras e responsáveis, com orientação prática para proteger direitos e prevenir conflitos.',
+      email: '', // CONFIRMAR
       whatsapp: '',
     },
   ],
@@ -170,24 +163,24 @@ export const siteConfig = reactive({
   },
 
   linkBio: {
-    title: 'MF Soluções',
-    eyebrow: 'Jurídico · Bancário · Previdenciário · Agrário',
-    description: 'Ética, agilidade e eficiência. Protegendo seus direitos financeiros com dedicação.',
+    title: 'Benedito Ribeiro Dias Advocacia',
+    eyebrow: 'Trabalho · Família · Civil · Saúde',
+    description: 'Ética, transparência e orientação jurídica clara em Itanhaém e na Baixada Santista.',
     coverImage: '',
     coverAlt: '',
     teamTitle: 'Fale com o advogado',
-    whatsappMessage: 'Olá! Vim pelo link da bio e preciso de orientação jurídica com a MF Soluções.',
+    whatsappMessage: 'Olá! Vim pelo link da bio e preciso de orientação jurídica com o Dr. Benedito Ribeiro Dias.',
     // Mostra no máximo 3 pessoas de team. Para ocultar uma, use linkBio: false nela.
     quickLinks: [
       {
         label: 'Conheça o escritório',
-        description: 'Especialistas em Direito Bancário, Previdenciário e Agrário.',
+        description: 'Direito do Trabalho, Família, Civil e Saúde.',
         href: '#inicio',
         icon: 'mdi-web',
       },
       {
         label: 'Entre em contato',
-        description: 'Escritórios na Barra da Tijuca e em Sepetiba, Rio de Janeiro/RJ.',
+        description: 'Atendimento em Itanhaém, Baixada Santista/SP.',
         href: '#contato',
         icon: 'mdi-message-text-outline',
       },
@@ -200,7 +193,7 @@ export const siteConfig = reactive({
   // enabled: true   → cada item vira um banner horizontal com título e botão.
   // Imagens: coloque em /public e informe o caminho (ex.: '/media/mapa.jpg').
   // Proporção recomendada da arte: 1200 x 480 px (horizontal).
-  // O MF Soluções não vende cursos ou materiais: seção desligada.
+  // O escritório não vende cursos ou materiais: seção desligada.
   // ─────────────────────────────────────────────────────────────────────────
   products: {
     enabled: false,
@@ -288,7 +281,7 @@ export const siteConfig = reactive({
     whatsapp: '', // vazio: usa contact.whatsapp
     requireConsent: true,
     consentText: 'Concordo em compartilhar estas informações com o escritório pelo WhatsApp para receber orientação.',
-    messageIntro: 'Olá! Respondi o questionário do site da MF Soluções. Seguem minhas respostas:',
+    messageIntro: 'Olá! Respondi o questionário do site do escritório Benedito Ribeiro Dias Advocacia. Seguem minhas respostas:',
     finishTitle: 'Tudo pronto!',
     finishText: 'Confira o resumo e toque no botão para enviar suas respostas pelo WhatsApp.',
     finishButton: 'Enviar respostas pelo WhatsApp',
@@ -307,13 +300,13 @@ export const siteConfig = reactive({
         id: 'quem',
         label: 'Perfil de quem pede ajuda',
         title: 'Quem está pedindo ajuda?',
-        help: 'Isso nos ajuda a direcionar o atendimento para o especialista certo.',
+        help: 'Isso nos ajuda a direcionar o atendimento da melhor forma.',
         type: 'single',
         required: true,
         icon: 'mdi-account-group-outline',
         options: [
-          { label: 'Pessoa física (eu mesmo)', value: 'pf' },
-          { label: 'Produtor rural / proprietário de terras', value: 'rural' },
+          { label: 'Eu mesmo(a)', value: 'pf' },
+          { label: 'Trabalhador(a) ou ex-empregado(a)', value: 'trabalhador' },
           { label: 'Empresa ou empreendedor', value: 'empresa' },
           { label: 'Familiar ou outra pessoa em nome de alguém', value: 'familiar' },
         ],
@@ -327,83 +320,85 @@ export const siteConfig = reactive({
         required: true,
         icon: 'mdi-scale-balance',
         options: [
-          { label: 'Direito bancário (empréstimos, financiamentos, juros, cobranças)', value: 'bancario' },
-          { label: 'Direito previdenciário (INSS, aposentadoria, benefícios)', value: 'previdenciario' },
-          { label: 'Direito agrário (propriedade rural, crédito e dívidas rurais)', value: 'agrario' },
-          { label: 'Direito criminal', value: 'criminal' },
+          { label: 'Direito do trabalho (demissão, verbas, direitos do empregado)', value: 'trabalho' },
+          { label: 'Direito de família (divórcio, pensão, guarda, inventário)', value: 'familia' },
+          { label: 'Direito civil (contratos, cobranças, indenizações)', value: 'civil' },
+          { label: 'Direito à saúde (plano de saúde, medicamentos, tratamentos)', value: 'saude' },
           { label: 'Avaliação jurídica / outro assunto / não sei', value: 'outro' },
         ],
       },
       // ── Perguntas que só aparecem conforme a resposta anterior (showIf) ──
       {
-        id: 'bancario_tipo',
-        label: 'Tipo de problema bancário',
-        title: 'Qual é a situação com o banco?',
+        id: 'trabalho_tipo',
+        label: 'Tipo de assunto trabalhista',
+        title: 'Qual é a situação no trabalho?',
         help: 'Escolha a opção mais próxima. Os detalhes ficam para a conversa.',
         type: 'single',
         required: true,
-        icon: 'mdi-bank-outline',
-        showIf: { question: 'area', is: ['bancario'] },
+        icon: 'mdi-briefcase-outline',
+        showIf: { question: 'area', is: ['trabalho'] },
         options: [
-          'Juros ou tarifas que parecem abusivos',
-          'Venda casada (seguro ou capitalização imposto)',
-          'Descontos automáticos na conta ou no benefício',
-          'Financiamento de imóvel ou veículo em atraso (alienação fiduciária)',
-          'Cobrança indevida, negativação ou fraude',
-          'Quero uma análise preventiva do contrato',
+          'Fui demitido(a) e tenho dúvidas sobre o que receber',
+          'Horas extras, adicional ou verbas não pagas',
+          'Falta de registro na carteira de trabalho',
+          'Assédio ou situação grave no ambiente de trabalho',
+          'Acidente ou doença relacionados ao trabalho',
+          'Sou empresa e preciso de orientação trabalhista',
           'Outro / não sei',
         ],
       },
       {
-        id: 'previdenciario_tipo',
-        label: 'Tipo de assunto previdenciário',
-        title: 'O que você precisa na área previdenciária?',
+        id: 'familia_tipo',
+        label: 'Tipo de assunto de família',
+        title: 'O que você precisa na área de família?',
         help: 'Escolha a opção mais próxima do seu caso.',
         type: 'single',
         required: true,
-        icon: 'mdi-card-account-details-outline',
-        showIf: { question: 'area', is: ['previdenciario'] },
+        icon: 'mdi-account-heart-outline',
+        showIf: { question: 'area', is: ['familia'] },
         options: [
-          'Aposentadoria',
-          'Benefício negado ou cortado pelo INSS',
-          'Auxílio por incapacidade (doença ou acidente)',
-          'Pensão por morte',
-          'Revisão de benefício',
+          'Divórcio ou dissolução de união estável',
+          'Pensão alimentícia (pedir, revisar ou exonerar)',
+          'Guarda e convivência com os filhos',
+          'Inventário e partilha de bens',
+          'Reconhecimento de paternidade',
           'Outro / não sei',
         ],
       },
       {
-        id: 'agrario_tipo',
-        label: 'Tipo de assunto agrário',
-        title: 'O que você precisa na área agrária?',
+        id: 'civil_tipo',
+        label: 'Tipo de assunto civil',
+        title: 'O que você precisa na área civil?',
         help: 'Escolha a opção mais próxima do seu caso.',
         type: 'single',
         required: true,
-        icon: 'mdi-barn',
-        showIf: { question: 'area', is: ['agrario'] },
+        icon: 'mdi-file-document-edit-outline',
+        showIf: { question: 'area', is: ['civil'] },
         options: [
-          'Dívida ou financiamento rural com o banco',
-          'Cédula ou contrato de crédito rural',
-          'Regularização ou disputa de terras',
-          'Contrato de arrendamento ou parceria rural',
+          'Análise ou revisão de contrato',
+          'Cobrança indevida ou dívida',
+          'Indenização por danos',
+          'Problema de consumo (produto ou serviço)',
+          'Questões de imóvel, locação ou vizinhança',
           'Outro / não sei',
         ],
       },
       {
-        id: 'criminal_fase',
-        label: 'Fase do caso criminal',
-        title: 'Em que fase está o caso?',
-        help: 'Se não souber, marque “Não sei”. O advogado confere.',
+        id: 'saude_tipo',
+        label: 'Tipo de assunto de saúde',
+        title: 'O que aconteceu com a sua saúde ou tratamento?',
+        help: 'Escolha a opção mais próxima do seu caso.',
         type: 'single',
         required: true,
-        icon: 'mdi-gavel',
-        showIf: { question: 'area', is: ['criminal'] },
+        icon: 'mdi-hospital-box-outline',
+        showIf: { question: 'area', is: ['saude'] },
         options: [
-          'Investigação / inquérito',
-          'Processo em andamento',
-          'Já houve sentença',
-          'Preciso de orientação antes de qualquer coisa',
-          'Não sei',
+          'Plano de saúde negou procedimento, exame ou cirurgia',
+          'Plano de saúde negou medicamento ou tratamento',
+          'Reajuste ou cancelamento do plano',
+          'Preciso de medicamento ou tratamento pelo SUS',
+          'Demora em consulta, exame ou cirurgia',
+          'Outro / não sei',
         ],
       },
       {
@@ -418,9 +413,9 @@ export const siteConfig = reactive({
       },
       {
         id: 'urgencia',
-        label: 'Audiência, prazo ou cobrança próxima',
-        title: 'Há audiência, prazo ou cobrança próxima?',
-        help: 'Isso ajuda a equipe a priorizar casos com data marcada.',
+        label: 'Audiência, prazo ou urgência',
+        title: 'Há audiência, prazo ou urgência próxima?',
+        help: 'Isso ajuda a equipe a priorizar casos com data marcada ou urgência médica.',
         type: 'single',
         required: true,
         icon: 'mdi-alarm',
@@ -446,14 +441,13 @@ export const siteConfig = reactive({
         id: 'atendimento',
         label: 'Formato preferido',
         title: 'Como prefere ser atendido?',
-        help: 'O escritório tem unidades na Barra da Tijuca e em Sepetiba, no Rio de Janeiro.',
+        help: 'O escritório atende em Itanhaém e também de forma online.',
         type: 'single',
         required: true,
         icon: 'mdi-video-outline',
         options: [
           'Online (WhatsApp ou vídeo)',
-          'Presencial na Barra da Tijuca',
-          'Presencial em Sepetiba',
+          'Presencial em Itanhaém',
           'Tanto faz',
         ],
       },
@@ -463,7 +457,7 @@ export const siteConfig = reactive({
         title: 'Quer contar em poucas palavras a situação?',
         help: 'Opcional. Um resumo curto já ajuda muito. Os detalhes ficam para a conversa.',
         type: 'textarea',
-        placeholder: 'Ex.: Fiz um empréstimo e os juros cobrados estão muito acima do contratado...',
+        placeholder: 'Ex.: Meu plano de saúde negou uma cirurgia indicada pelo meu médico...',
         required: false,
         icon: 'mdi-text-box-outline',
       },
@@ -501,16 +495,16 @@ export const siteConfig = reactive({
   // ─────────────────────────────────────────────────────────────────────────
   privacy: {
     enabled: true,
-    lastUpdate: '23/11/2026',
-    controllerName: 'MF Soluções', // CONFIRMAR: razão social completa (consta apenas o CNPJ no site antigo)
-    document: 'CNPJ 61.689.269/0001-11',
+    lastUpdate: '01/12/2026',
+    controllerName: 'Benedito Ribeiro Dias Advocacia', // CONFIRMAR: razão social completa
+    document: 'OAB/SP 544.279', // CONFIRMAR: incluir CNPJ, se houver
     contactEmail: '', // vazio: usa contact.email
     retentionNote: 'Mantemos as informações pelo tempo necessário para o atendimento solicitado e para cumprir obrigações legais e profissionais.',
   },
 
   analytics: {
     enabled: false, // ligue quando houver ID próprio do cliente
-    ga4Id: '', // CONFIRMAR: ID do GA4 (G-XXXXXXXXXX) do MF Soluções
+    ga4Id: '', // CONFIRMAR: ID do GA4 (G-XXXXXXXXXX)
     metaPixelId: '',
     bannerTitle: 'Sua privacidade',
     bannerText: 'Usamos cookies de medição para entender como o site é usado e melhorar o atendimento. Eles só são ativados se você aceitar.',
@@ -518,48 +512,40 @@ export const siteConfig = reactive({
 
   // ─────────────────────────────────────────────────────────────────────────
   // ARTIGOS (blog) → /blog e /blog/<slug>
-  // O artigo abaixo vem do site antigo ("10 Estratégias para Proteger Seus
-  // Contratos Bancários"). CONFIRMAR: o advogado deve revisar antes de publicar.
+  // CONFIRMAR: o advogado deve revisar o artigo abaixo antes de publicar.
   // ─────────────────────────────────────────────────────────────────────────
   blog: {
     enabled: true,
     title: 'Artigos',
     eyebrow: 'Informação jurídica',
-    description: 'Conteúdos informativos sobre Direito Bancário, Previdenciário e Agrário.',
+    description: 'Conteúdos informativos sobre Direito do Trabalho, Família, Civil e Saúde.',
     showOnHome: true,
     disclaimer: 'Conteúdo informativo, de caráter geral. Não substitui a análise do caso por advogado(a).',
     posts: [
       {
-        slug: '10-estrategias-para-proteger-seus-contratos-bancarios',
-        title: '10 estratégias para proteger seus contratos bancários',
-        excerpt: 'Venda casada, CET, multas e alienação fiduciária: dicas práticas para analisar um contrato antes e depois de assinar.',
-        date: '2026-11-23',
-        category: 'Direito bancário',
-        area: 'litigio-bancario',
-        readingTime: '3 min',
+        slug: 'plano-de-saude-negou-procedimento-o-que-fazer',
+        title: 'Plano de saúde negou um procedimento? Primeiros passos',
+        excerpt: 'Guarde a negativa, peça o relatório médico e saiba o que reunir antes de procurar orientação jurídica.',
+        date: '2026-12-01',
+        category: 'Direito à saúde',
+        area: 'direito-a-saude',
+        readingTime: '2 min',
         image: '',
         body: [
-          { type: 'p', text: 'Contratos bancários costumam ter cláusulas que passam despercebidas e encarecem a dívida. Estes cuidados ajudam a proteger seu patrimônio.' },
-          { type: 'h2', text: 'Antes de assinar' },
+          { type: 'p', text: 'Receber a negativa de um exame, cirurgia ou medicamento indicado pelo médico gera insegurança. Alguns cuidados iniciais ajudam a organizar o caso.' },
+          { type: 'h2', text: 'O que fazer logo após a negativa' },
           { type: 'ul', items: [
-            'Cuidado com a venda casada: o banco não pode obrigar você a contratar seguros ou títulos de capitalização para liberar o crédito;',
-            'Olhe o CET (Custo Efetivo Total), e não apenas os juros: é nele que aparecem tarifas e taxas que encarecem o contrato;',
-            'Exija a sua cópia na hora e não feche o aplicativo sem salvar a sua via assinada, pois ela é essencial para qualquer defesa futura;',
-            'Assine contratos digitais somente por links oficiais e nunca envie códigos SMS ou links de validação para intermediários;',
-            'Em contratos de valores altos, uma análise com especialistas antes de assinar evita juros abusivos e processos demorados.',
+            'Peça a negativa por escrito e anote o número de protocolo de todos os atendimentos;',
+            'Solicite ao médico um relatório detalhado, explicando a indicação do tratamento e a urgência;',
+            'Guarde o contrato ou a carteirinha do plano, além de conversas, e-mails e mensagens trocadas com a operadora;',
+            'Reúna laudos, exames e receitas que comprovem a necessidade do tratamento.',
           ] },
-          { type: 'h2', text: 'Durante o contrato' },
+          { type: 'h2', text: 'Quando procurar orientação' },
           { type: 'ul', items: [
-            'Guarde todas as provas: prints de simulações, conversas de WhatsApp e e-mails com o gerente;',
-            'Confira se o contrato garante o direito de quitar parcelas antes do prazo com abatimento proporcional dos juros;',
-            'Fique atento a cláusulas que autorizam descontos automáticos na conta-salário ou na poupança para cobrir parcelas vencidas.',
+            'Quando houver urgência ou risco à saúde, procure orientação o quanto antes;',
+            'Se o tratamento for negado de forma repetida ou sem justificativa clara, uma análise individual indica as alternativas possíveis.',
           ] },
-          { type: 'h2', text: 'Financiamentos e atrasos' },
-          { type: 'ul', items: [
-            'Em financiamentos de imóveis ou veículos (alienação fiduciária), entenda os prazos de retomada do bem em caso de atraso;',
-            'A multa por atraso em contratos de consumo não pode ultrapassar o teto de 2% previsto no Código de Defesa do Consumidor.',
-          ] },
-          { type: 'p', text: 'Cada contrato tem particularidades. Uma análise individual indica o que pode ser feito no seu caso, sem garantia de resultado.' },
+          { type: 'p', text: 'Cada caso tem particularidades. Uma análise individual indica o que pode ser feito, sem garantia de resultado.' },
         ],
       },
     ],
@@ -574,10 +560,10 @@ export const siteConfig = reactive({
       enabled: true,
     },
     sectionMessages: {
-      areas: 'Olá! Estava vendo as áreas de atuação no site da MF Soluções e gostaria de orientação.',
-      produtos: 'Olá! Vim pelo site da MF Soluções e gostaria de saber mais.',
+      areas: 'Olá! Estava vendo as áreas de atuação no site do Dr. Benedito Ribeiro Dias e gostaria de orientação.',
+      produtos: 'Olá! Vim pelo site do Dr. Benedito Ribeiro Dias e gostaria de saber mais.',
       equipe: 'Olá! Conheci o escritório pelo site e gostaria de falar com o advogado.',
-      artigos: 'Olá! Li os artigos do site e tenho uma dúvida sobre um contrato ou caso.',
+      artigos: 'Olá! Li os artigos do site e tenho uma dúvida sobre o meu caso.',
       avaliacoes: 'Olá! Vi as avaliações do escritório e gostaria de atendimento.',
       contato: 'Olá! Vim pela seção de contato do site e preciso de orientação jurídica.',
     },
@@ -585,189 +571,179 @@ export const siteConfig = reactive({
 
   // As notas e avaliações são obtidas pelo servidor; nunca preencha notas fictícias.
   // ATENÇÃO: desligado de propósito. O servidor de avaliações usa o perfil do Google
-  // configurado no ambiente; só ligue depois de conectar o perfil do MF Soluções,
+  // configurado no ambiente; só ligue depois de conectar o perfil do novo cliente,
   // para não exibir avaliações de outro escritório.
   googleReviews: {
     enabled: false,
     showOnLinkBio: false,
     endpoint: '/api/google-reviews',
     title: 'Avaliações no Google',
-    description: 'Veja o que os clientes dizem sobre o atendimento da MF Soluções.',
-    profileUrl: 'https://www.google.com/maps/search/?api=1&query=MF+Solucoes+Advocacia+Rio+de+Janeiro',
-    writeReviewUrl: '', // CONFIRMAR: link "escrever avaliação" do perfil do Google (placeid do MF Soluções)
+    description: 'Veja o que os clientes dizem sobre o atendimento do escritório.',
+    profileUrl: 'https://www.google.com/maps/search/?api=1&query=Benedito+Ribeiro+Dias+Advocacia+Itanhaem',
+    writeReviewUrl: '', // CONFIRMAR: link "escrever avaliação" do perfil do Google do escritório
   },
 
   about: {
-    title: 'Soluções inteligentes para problemas reais, com ética, agilidade e eficiência',
-    photo: '/media/banners1.png', // CONFIRMAR: trocar pela foto do escritório/advogado
-    photoAlt: 'MF Soluções',
-    text: 'A MF Soluções é um escritório de alto nível, com abordagem baseada em evidências que busca resultados mensuráveis e protege seus interesses jurídicos. Somos especialistas em Direito Bancário, Previdenciário e Agrário, e também atuamos em Direito Criminal, protegendo seus direitos financeiros com dedicação. O escritório é presidido por Marcos Ferreira e atende na Barra da Tijuca e em Sepetiba, no Rio de Janeiro.',
-    subtitle: 'Direito Bancário, Previdenciário e Agrário com ética, agilidade e eficiência.',
+    title: 'Direito acessível, claro e próximo das pessoas',
+    photo: '/media/teste.jpg', // CONFIRMAR: trocar pela foto do escritório/advogado
+    photoAlt: 'Benedito Ribeiro Dias Advocacia',
+    text: 'Sou Benedito Ribeiro Dias, advogado com mais de 18 anos de experiência em gestão empresarial, contratos, licitações, negociação estratégica e consultoria corporativa. Minha trajetória em empresas de construção civil, segurança patrimonial, facilities e prestação de serviços me deu uma visão prática das relações entre empresas, trabalhadores e administração pública. Sou graduado em Direito pela ESAMC Santos, onde fui representante de turma por nove semestres consecutivos. Acredito que o Direito deve ser acessível, claro e próximo das pessoas, por isso transformo conhecimento jurídico em orientação prática, contribuindo para a proteção de direitos, a prevenção de conflitos e a tomada de decisões.',
+    subtitle: 'Trabalho, Família, Civil e Saúde com ética, transparência e soluções seguras.',
     cards: [
       {
         icon: 'fa-solid fa-handshake-angle',
-        title: 'Ética',
-        desc: 'Transparência e respeito em cada etapa do atendimento.',
+        title: 'Ética e transparência',
+        desc: 'Respeito e clareza em cada etapa do atendimento.',
       },
       {
         icon: 'fa-solid fa-gavel',
-        title: 'Defesa técnica',
-        desc: 'Estratégia processual baseada em evidências para proteger seus interesses.',
+        title: 'Soluções seguras',
+        desc: 'Orientação responsável para proteger seus direitos e prevenir conflitos.',
       },
       {
-        icon: 'fa-solid fa-bolt',
-        title: 'Agilidade e eficiência',
-        desc: 'Análise rápida do contrato ou do caso, com explicações em linguagem clara.',
+        icon: 'fa-solid fa-briefcase',
+        title: 'Experiência prática',
+        desc: 'Mais de 18 anos em contratos, negociação e consultoria.',
       },
       {
         icon: 'fa-solid fa-location-dot',
-        title: 'Dois escritórios no Rio',
-        desc: 'Unidades na Barra da Tijuca e em Sepetiba, Rio de Janeiro/RJ.',
+        title: 'Itanhaém e região',
+        desc: 'Atendimento em Itanhaém, na Baixada Santista/SP.',
       },
     ],
   },
 
   practiceAreas: [
     {
-      slug: 'litigio-bancario',
+      slug: 'direito-do-trabalho',
       page: true,
-      title: 'Litígio bancário',
-      description: 'Para quem enfrenta custos elevados de empréstimos e termos bancários injustos, soluções jurídicas decisivas para proteger seus direitos financeiros.',
-      icon: 'fa-solid fa-building-columns',
-      pageTitle: 'Advogado bancário no Rio de Janeiro: juros abusivos, contratos e cobranças',
-      intro: 'Empreendedores e pessoas físicas enfrentam juros elevados, tarifas escondidas e cláusulas injustas. O escritório analisa o contrato, identifica possíveis abusos e atua para proteger seu patrimônio.',
+      title: 'Direito do trabalho',
+      description: 'Orientação para trabalhadores e empresas em questões trabalhistas, com clareza sobre direitos e deveres.',
+      icon: 'fa-solid fa-briefcase',
+      pageTitle: 'Advogado trabalhista em Itanhaém: direitos do trabalhador e orientação para empresas',
+      intro: 'As relações de trabalho envolvem regras e prazos importantes. O escritório analisa a sua situação, explica os direitos envolvidos e orienta os próximos passos com clareza.',
       topics: [
-        'Análise de contratos de empréstimo e financiamento',
-        'Venda casada, tarifas e Custo Efetivo Total (CET)',
-        'Alienação fiduciária de imóveis e veículos',
-        'Descontos automáticos e cobranças indevidas',
-        'Auditoria bancária preventiva antes de assinar',
+        'Orientação em demissões e verbas rescisórias',
+        'Horas extras, adicionais e verbas não pagas',
+        'Reconhecimento de vínculo de emprego',
+        'Orientação preventiva para empresas',
       ],
       faq: [
         {
-          question: 'O banco pode me obrigar a contratar um seguro para liberar o crédito?',
-          answer: 'Não. A venda casada, que condiciona o crédito à contratação de seguros ou títulos de capitalização, é prática ilegal. Cada caso deve ser analisado pelo advogado.',
+          question: 'O escritório atende trabalhadores e empresas?',
+          answer: 'Sim. A análise considera o lado de quem procura o escritório, com orientação adequada a cada situação.',
         },
         {
-          question: 'Por que olhar o CET e não só os juros?',
-          answer: 'Porque o Custo Efetivo Total reúne tarifas, taxas e encargos que encarecem o contrato e muitas vezes não aparecem na taxa de juros anunciada.',
-        },
-        {
-          question: 'Qual é o limite da multa por atraso?',
-          answer: 'Em contratos de consumo, a multa por atraso não pode ultrapassar 2%, conforme o Código de Defesa do Consumidor. Cada caso exige análise do contrato.',
+          question: 'Existe prazo para reclamar direitos trabalhistas?',
+          answer: 'Sim, existem prazos previstos em lei. Por isso, quanto antes a situação for analisada, melhor. Cada caso exige avaliação individual.',
         },
       ],
     },
     {
-      slug: 'direito-previdenciario',
+      slug: 'direito-de-familia',
       page: true,
-      title: 'Direito previdenciário',
-      description: 'Orientação e atuação em benefícios do INSS, para que você receba o que a lei garante com segurança e agilidade.', // CONFIRMAR: o site antigo não detalha esta área
-      icon: 'fa-solid fa-user-shield',
-      pageTitle: 'Advogado previdenciário no Rio de Janeiro: INSS, aposentadoria e benefícios',
-      intro: 'Aposentadorias, auxílios e pensões envolvem regras e prazos que mudam de caso a caso. O escritório analisa a sua situação e orienta os próximos passos com clareza.',
+      title: 'Direito de família',
+      description: 'Atuação cuidadosa em divórcio, pensão, guarda e inventário, com escuta atenta e linguagem clara.',
+      icon: 'fa-solid fa-people-roof',
+      pageTitle: 'Advogado de família em Itanhaém: divórcio, pensão, guarda e inventário',
+      intro: 'Questões de família são sensíveis e exigem cuidado. O escritório ouve o caso com atenção e busca soluções seguras, priorizando o diálogo sempre que possível.',
       topics: [
-        'Análise para pedido de aposentadoria',
-        'Benefícios negados ou cortados pelo INSS',
-        'Auxílio por incapacidade e pensão por morte',
-        'Revisão de benefícios',
+        'Divórcio e dissolução de união estável',
+        'Pensão alimentícia',
+        'Guarda e convivência',
+        'Inventário e partilha de bens',
       ],
       faq: [
         {
-          question: 'O que o escritório faz na área previdenciária?',
-          answer: 'Analisa a sua situação, orienta sobre os benefícios possíveis e atua nos pedidos e recursos necessários junto ao INSS ou na Justiça, conforme o caso.',
+          question: 'É possível resolver questões de família sem processo longo?',
+          answer: 'Em muitos casos, sim, quando há acordo entre as partes. O advogado analisa qual caminho é adequado a cada situação.',
         },
         {
-          question: 'O escritório garante a concessão do benefício?',
-          answer: 'Não. Nenhum advogado pode garantir resultado. A concessão depende da análise do INSS ou do juízo, conforme os requisitos da lei.',
+          question: 'O escritório garante o resultado?',
+          answer: 'Não. Nenhum advogado pode garantir resultado. A decisão final cabe às partes, em caso de acordo, ou ao juízo.',
         },
       ],
     },
     {
-      slug: 'direito-agrario',
+      slug: 'direito-civil',
       page: true,
-      title: 'Direito agrário',
-      description: 'Atuação para produtores e proprietários rurais, incluindo disputas bancárias que ameaçam as finanças da propriedade.', // CONFIRMAR: o texto do site antigo para esta área parecia ser um modelo genérico
-      icon: 'fa-solid fa-wheat-awn',
-      pageTitle: 'Advogado agrário no Rio de Janeiro: crédito rural, dívidas e propriedade',
-      intro: 'Dívidas e contratos rurais podem colocar a propriedade em risco. O escritório analisa o contrato, explica as regras bancárias em linguagem clara e conduz o caso com estratégia.',
+      title: 'Direito civil',
+      description: 'Contratos, cobranças, indenizações e demais questões do dia a dia, com orientação prática e segura.',
+      icon: 'fa-solid fa-file-contract',
+      pageTitle: 'Advogado cível em Itanhaém: contratos, cobranças e indenizações',
+      intro: 'Contratos e relações do dia a dia podem gerar dúvidas e conflitos. O escritório analisa a situação, orienta com clareza e atua para prevenir ou resolver o problema.',
       topics: [
-        'Análise de contratos e cédulas de crédito rural',
-        'Dívidas e financiamentos rurais',
-        'Orientação sobre propriedade e arrendamento rural',
-        'Estratégia processual para proteger a propriedade',
+        'Análise e revisão de contratos',
+        'Cobranças e dívidas',
+        'Indenizações',
+        'Questões de consumo, imóveis e locação',
       ],
       faq: [
         {
-          question: 'O escritório atua em dívidas de produtores rurais?',
-          answer: 'Sim. A análise do contrato e das condições do crédito rural é parte da atuação, em conjunto com a área bancária do escritório.',
+          question: 'Vale a pena revisar um contrato antes de assinar?',
+          answer: 'Sim. A análise prévia ajuda a identificar cláusulas que podem trazer riscos e evita conflitos futuros.',
         },
         {
-          question: 'Preciso levar quais documentos?',
-          answer: 'Em geral, documentos pessoais, contratos ou cédulas, comprovantes de pagamento e documentos da propriedade. A equipe orienta conforme o caso.',
+          question: 'Quais documentos devo levar?',
+          answer: 'Em geral, o contrato, comprovantes de pagamento, conversas e notificações recebidas. A equipe orienta conforme o caso.',
         },
       ],
     },
     {
-      slug: 'direito-criminal',
+      slug: 'direito-a-saude',
       page: true,
-      title: 'Direito criminal',
-      description: 'A liberdade é o maior bem de um indivíduo. Defesa criminal atenta, com escuta paciente e acompanhamento em cada etapa.',
-      icon: 'fa-solid fa-scale-balanced',
-      pageTitle: 'Advogado criminalista no Rio de Janeiro: defesa em inquérito e processo criminal',
-      intro: 'Quando alguém é acusado em um processo criminal, orientação rápida e defesa técnica fazem diferença. O escritório ouve o caso com atenção e acompanha cada etapa.',
+      title: 'Direito à saúde',
+      description: 'Orientação em negativas de planos de saúde e no acesso a medicamentos e tratamentos.',
+      icon: 'fa-solid fa-heart-pulse',
+      pageTitle: 'Advogado de saúde em Itanhaém: planos de saúde, medicamentos e tratamentos',
+      intro: 'Quando um tratamento é negado ou demora, cada dia importa. O escritório analisa a documentação médica e orienta sobre as alternativas disponíveis.',
       topics: [
-        'Orientação em inquérito policial',
-        'Defesa em processo criminal',
-        'Acompanhamento de audiências e prazos',
+        'Negativa de procedimentos, exames e cirurgias por planos de saúde',
+        'Acesso a medicamentos e tratamentos',
+        'Reajuste e cancelamento de planos',
+        'Orientação sobre atendimento pelo SUS',
       ],
       faq: [
         {
-          question: 'Quando devo procurar um advogado criminalista?',
-          answer: 'O quanto antes: ao receber uma intimação, ser chamado em uma delegacia ou ao saber de uma investigação. Quanto mais cedo, mais opções de defesa.',
+          question: 'O que devo guardar quando o plano nega um tratamento?',
+          answer: 'A negativa (de preferência por escrito), protocolos, relatório médico, exames e o contrato ou carteirinha do plano.',
         },
         {
-          question: 'O escritório garante o resultado do processo?',
-          answer: 'Não. O escritório atua com defesa técnica e transparência, mas o resultado depende das provas e da decisão da Justiça.',
+          question: 'O escritório garante a autorização do tratamento?',
+          answer: 'Não. Nenhum advogado pode garantir resultado. O escritório analisa o caso e atua com defesa técnica; a decisão cabe ao juízo ou ao órgão responsável.',
         },
       ],
     },
     {
       slug: 'consultoria-juridica',
       page: true,
-      title: 'Consultoria e estratégia processual',
-      description: 'Definir objetivos jurídicos claros impulsiona ações decisivas: avaliação jurídica gratuita e estratégia sob medida para o seu caso.', // CONFIRMAR: gratuidade da avaliação (consta no site antigo)
+      title: 'Consultoria e contratos',
+      description: 'Consultoria em contratos, licitações e negociação estratégica, com visão prática de gestão empresarial.',
       icon: 'fa-solid fa-lightbulb',
-      pageTitle: 'Consultoria jurídica e estratégia processual no Rio de Janeiro',
-      intro: 'Cada interação revela uma oportunidade de proteger direitos ou resolver disputas. Começamos com uma avaliação jurídica para definir objetivos claros e o melhor caminho.',
+      pageTitle: 'Consultoria jurídica e contratos em Itanhaém e Baixada Santista',
+      intro: 'Com mais de 18 anos de experiência em gestão, contratos e licitações, o escritório orienta pessoas e empresas a decidir com segurança e prevenir conflitos.',
       topics: [
         'Avaliação jurídica inicial',
-        'Definição de objetivos e estratégia do caso',
-        'Consultoria preventiva em contratos',
+        'Consultoria em contratos e negociação',
+        'Orientação em licitações',
+        'Consultoria preventiva para empresas',
       ],
       faq: [
-        {
-          question: 'A avaliação jurídica é gratuita?',
-          answer: 'O site anterior do escritório divulgava uma avaliação jurídica gratuita. Confirme as condições atuais pelo WhatsApp.', // CONFIRMAR
-        },
         {
           question: 'Para quem serve a consultoria?',
           answer: 'Para pessoas e empresas que querem entender seus direitos, analisar um contrato ou definir a melhor estratégia antes de agir.',
         },
+        {
+          question: 'A primeira avaliação é gratuita?',
+          answer: 'Confirme as condições atuais pelo WhatsApp.', // CONFIRMAR
+        },
       ],
     },
     {
-      slug: 'escritorio-barra-da-tijuca',
+      slug: 'escritorio-itanhaem',
       page: false,
-      title: 'Escritório na Barra da Tijuca',
-      description: 'Atendimento presencial na Avenida das Américas, 4200, bloco C1, sala 305, Barra da Tijuca, Rio de Janeiro/RJ.',
-      icon: 'fa-solid fa-building',
-    },
-    {
-      slug: 'escritorio-sepetiba',
-      page: false,
-      title: 'Escritório em Sepetiba',
-      description: 'Atendimento presencial na Estrada de Sepetiba, 5.615, sala 4, Sepetiba, Rio de Janeiro/RJ.',
+      title: 'Escritório em Itanhaém',
+      description: 'Atendimento presencial na Avenida Condessa de Vimieiro, 1000, sala 1, Centro, Itanhaém/SP.', // CONFIRMAR: endereço provisório
       icon: 'fa-solid fa-building',
     },
   ],
@@ -781,7 +757,7 @@ export const siteConfig = reactive({
     {
       icon: 'mdi-account-search-outline',
       title: 'Análise do caso',
-      text: 'O advogado analisa contratos, documentos e prazos para entender a situação e as possibilidades de atuação.',
+      text: 'O advogado analisa documentos e prazos para entender a situação e as possibilidades de atuação.',
     },
     {
       icon: 'mdi-file-sign',
@@ -793,35 +769,31 @@ export const siteConfig = reactive({
   faq: [
     {
       question: 'Quais serviços o escritório oferece?',
-      answer: 'O escritório é especializado em Direito Bancário, Previdenciário e Agrário, e também atua em Direito Criminal, com consultoria jurídica e estratégia processual.',
+      answer: 'O escritório atua em Direito do Trabalho, Família, Civil e Saúde, além de consultoria em contratos e negociação.',
     },
     {
-      question: 'Onde ficam os escritórios?',
-      answer: 'Avenida das Américas, 4200, bloco C1, sala 305, Barra da Tijuca, e Estrada de Sepetiba, 5.615, sala 4, Sepetiba, ambos no Rio de Janeiro/RJ.',
+      question: 'Onde fica o escritório?',
+      answer: 'Avenida Condessa de Vimieiro, 1000, sala 1, Centro, Itanhaém/SP, na Baixada Santista.', // CONFIRMAR: endereço provisório
     },
     {
       question: 'O escritório atende online?',
-      answer: 'Sim, o atendimento pode começar pelo WhatsApp, e o escritório também atende presencialmente nas duas unidades.', // CONFIRMAR: abrangência do atendimento online
+      answer: 'Sim, o atendimento pode começar pelo WhatsApp, e o escritório também atende presencialmente em Itanhaém.', // CONFIRMAR: abrangência do atendimento online
     },
     {
-      question: 'O banco pode me obrigar a contratar seguro para liberar um empréstimo?',
-      answer: 'Não. A venda casada é ilegal. Se isso aconteceu com você, guarde as provas e procure orientação.',
+      question: 'O plano de saúde negou um tratamento. O que devo fazer?',
+      answer: 'Guarde a negativa, os protocolos e o relatório médico, e procure orientação o quanto antes, principalmente se houver urgência.',
     },
     {
-      question: 'O que é o CET e por que ele importa?',
-      answer: 'O Custo Efetivo Total reúne juros, tarifas e encargos do contrato. É nele que ficam as taxas que encarecem o crédito, por isso deve ser analisado antes de assinar.',
+      question: 'O escritório atua em questões de divórcio e pensão?',
+      answer: 'Sim. O escritório atua em Direito de Família, incluindo divórcio, pensão alimentícia, guarda e inventário. Cada caso exige análise individual.',
     },
     {
-      question: 'Quais provas devo guardar em um problema com o banco?',
-      answer: 'Contrato assinado, extratos, boletos, prints de simulações, conversas de WhatsApp e e-mails com o gerente. O banco deve cumprir o que prometeu.',
+      question: 'O escritório atende trabalhadores e empresas?',
+      answer: 'Sim. Na área trabalhista, o escritório orienta tanto trabalhadores quanto empresas, conforme a situação.',
     },
     {
-      question: 'O escritório atua com direito previdenciário?',
-      answer: 'Sim. O escritório orienta e atua em temas do INSS, como aposentadoria, benefícios negados e auxílios. Cada caso exige análise individual.',
-    },
-    {
-      question: 'O escritório atua com produtores rurais?',
-      answer: 'Sim. O escritório atua em Direito Agrário, incluindo disputas bancárias e contratos de crédito rural.',
+      question: 'Quais documentos devo reunir para a primeira conversa?',
+      answer: 'Documento de identificação, um resumo da situação com datas importantes e qualquer documento que você já tenha sobre o assunto. A equipe orienta o restante.',
     },
     {
       question: 'Um familiar pode procurar o escritório em meu nome?',
@@ -839,33 +811,32 @@ export const siteConfig = reactive({
 
   team: [
     {
-      name: 'Marcos Ferreira',
-      role: 'Presidente e Advogado Líder', // CONFIRMAR: incluir OAB
-      description: 'Presidente da MF Soluções. Acredita que uma defesa eficaz transforma disputas complexas em resoluções claras, capacitando os clientes em cada etapa.',
-      photo: '/IMGADV/segundo.png', // CONFIRMAR: trocar pela foto do Marcos Ferreira
+      name: 'Benedito Ribeiro Dias',
+      role: 'Advogado | OAB/SP 544.279',
+      description: 'Advogado com mais de 18 anos de experiência em gestão empresarial, contratos, licitações e consultoria. Graduado em Direito pela ESAMC Santos, atua com ética, transparência e foco em soluções seguras.',
+      photo: '/IMGADV/5.jpg', // CONFIRMAR: trocar pela foto do Dr. Benedito
       instagram: '', // CONFIRMAR
       linkedin: '',
     },
   ],
 
-  // O site antigo exibia 2 depoimentos que pareciam modelos (fotos de banco de imagens
-  // e texto cortado). Não foram usados. Adicione apenas depoimentos reais e autorizados.
+  // Adicione apenas depoimentos reais e autorizados.
   testimonials: [],
 
   seo: {
-    title: 'MF Soluções | Advogados Bancário, Previdenciário e Agrário no Rio de Janeiro',
-    description: 'Especialistas em Direito Bancário, Previdenciário e Agrário, com ética, agilidade e eficiência. Escritórios na Barra da Tijuca e em Sepetiba, Rio de Janeiro/RJ.',
+    title: 'Benedito Ribeiro Dias Advocacia | Trabalho, Família, Civil e Saúde em Itanhaém',
+    description: 'Advogado em Itanhaém, Baixada Santista. Direito do Trabalho, Família, Civil e Saúde, com ética, transparência e orientação clara. OAB/SP 544.279.',
     // Endereço público do site (https://www.seudominio.com.br), sem barra no final.
     // Necessário para a imagem de compartilhamento, canonical e sitemap.xml.
-    siteUrl: '', // CONFIRMAR: o domínio antigo era https://mfsolucoes.com
-    ogImage: '/og-image.jpg',
-    ogImageAlt: 'MF Soluções · Soluções inteligentes para problemas reais',
+    siteUrl: '', // CONFIRMAR: domínio do novo cliente
+    ogImage: '/og-image.jpg', // CONFIRMAR: trocar pela imagem de compartilhamento do novo cliente
+    ogImageAlt: 'Benedito Ribeiro Dias Advocacia · Trabalho, Família, Civil e Saúde',
   },
 
   whatsappWidget: {
     messages: [
-      'Problemas com banco, INSS ou dívidas rurais? Fale com os especialistas da MF Soluções.',
-      'Ética, agilidade e eficiência. Protegendo seus direitos financeiros com dedicação.',
+      'Problemas no trabalho, na família, com contratos ou com o plano de saúde? Fale com o Dr. Benedito.',
+      'Ética, transparência e orientação jurídica clara em Itanhaém e região.',
     ],
     firstDelay: 12_000,
     interval: 60_000,

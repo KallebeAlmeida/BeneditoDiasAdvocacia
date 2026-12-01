@@ -69,11 +69,16 @@ export default defineConfig({
       '.vue',
     ],
   },
-  server: {
-    host: '0.0.0.0',
-    allowedHosts: ['terminal.local'],
-    port: 3000,
+ server: {
+  host: '0.0.0.0',
+  allowedHosts: ['terminal.local'],
+  port: 3000,
+  fs: {
+    allow: [
+      process.cwd(),
+    ],
   },
+},
   css: {
     preprocessorOptions: {
       sass: {
