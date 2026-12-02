@@ -5,19 +5,18 @@ import { originSuffix } from '../composables/useOrigin.js'
 
 export const siteConfig = reactive({
   brand: {
-    officeName: 'Benedito R. Dias',
-    shortName: 'Benedito R. Dias ',
+    officeName: 'Benedito Ribeiro Dias Advocacia',
+    shortName: 'Benedito Dias Advocacia',
     professionalName: 'Benedito Ribeiro Dias',
     oab: 'OAB/SP 544.279',
-    logo: '/LogoPng06.png', // CONFIRMAR: salvar a logo do Dr. Benedito em /public e ajustar o caminho
+    logo: '/LogoPng06.png', 
     initials: 'BD',
-    favicon: '/LogoPng06.png', // CONFIRMAR: trocar pelo favicon do novo cliente
+    favicon: '/LogoPng06.png', 
     developer: 'Kallebe Max',
   },
 
-  // CONFIRMAR: paleta mantida do projeto anterior. Ajustar às cores da logo do novo cliente.
   theme: {
-    primary: '#596d8f',
+    primary: '#0B1F3F',
     primaryDark: '#050E1F',
     secondary: '#2F7FD8',
     accent: '#C9CED6',
@@ -30,12 +29,12 @@ export const siteConfig = reactive({
     eyebrow: 'Benedito Ribeiro Dias | Advocacia',
     title: 'Precisando proteger os seus direitos?',
     highlight: 'seus direitos',
-    subtitle: 'Atuação em Direito do Trabalho, Família, Civil e Saúde, com ética, transparência e orientação clara. Atendimento em Itanhaém e região da Baixada Santista.',
+    subtitle: 'Atuação em Direito do Trabalho, Família, Civil, Penal e Saúde, com ética, transparência e orientação clara. Atendimento em Itanhaém e região da Baixada Santista.',
     video: '/IMG-VIDEOS/Teste.mp4', // CONFIRMAR: trocar pelo vídeo do escritório
     backgroundImage: '/media/Banner3.png', // CONFIRMAR: trocar pela imagem do novo site
     ctaLabel: 'Fale com o advogado agora',
     highlights: [
-      'Trabalho, Família, Civil e Saúde',
+      'Trabalho, Família, Civil, Penal e Saúde',
       'Ética, transparência e linguagem clara',
       'Atendimento em Itanhaém e Baixada Santista',
     ],
@@ -116,6 +115,18 @@ export const siteConfig = reactive({
       ],
     },
     {
+      area: 'Direito penal',
+      approved: false,
+      reviewedBy: '',
+      reviewedAt: '',
+      items: [
+        'Documento de identificação de quem está fazendo o contato',
+        'Intimações, citações, boletim de ocorrência ou decisões recebidas',
+        'Número do processo ou do inquérito, se houver',
+        'Nome e contato de familiar ou testemunha, se for útil ao caso',
+      ],
+    },
+    {
       area: 'Consultoria e contratos',
       approved: false,
       reviewedBy: '',
@@ -150,6 +161,7 @@ export const siteConfig = reactive({
         'Direito do trabalho',
         'Direito de família',
         'Direito civil',
+        'Direito penal',
         'Direito à saúde',
       ],
       biography: 'Benedito Ribeiro Dias é advogado, com mais de 18 anos de experiência em gestão empresarial, contratos, licitações, negociação estratégica e consultoria corporativa. Atua com ética e transparência, buscando soluções seguras e responsáveis, com orientação prática para proteger direitos e prevenir conflitos.',
@@ -164,7 +176,7 @@ export const siteConfig = reactive({
 
   linkBio: {
     title: 'Benedito Ribeiro Dias Advocacia',
-    eyebrow: 'Trabalho · Família · Civil · Saúde',
+    eyebrow: 'Trabalho · Família · Civil · Penal · Saúde',
     description: 'Ética, transparência e orientação jurídica clara em Itanhaém e na Baixada Santista.',
     coverImage: '',
     coverAlt: '',
@@ -174,7 +186,7 @@ export const siteConfig = reactive({
     quickLinks: [
       {
         label: 'Conheça o escritório',
-        description: 'Direito do Trabalho, Família, Civil e Saúde.',
+        description: 'Direito do Trabalho, Família, Civil, Penal e Saúde.',
         href: '#inicio',
         icon: 'mdi-web',
       },
@@ -323,41 +335,74 @@ export const siteConfig = reactive({
           { label: 'Direito do trabalho (demissão, verbas, direitos do empregado)', value: 'trabalho' },
           { label: 'Direito de família (divórcio, pensão, guarda, inventário)', value: 'familia' },
           { label: 'Direito civil (contratos, cobranças, indenizações)', value: 'civil' },
+          { label: 'Direito penal (inquérito, processo criminal, prisão)', value: 'penal' },
           { label: 'Direito à saúde (plano de saúde, medicamentos, tratamentos)', value: 'saude' },
           { label: 'Avaliação jurídica / outro assunto / não sei', value: 'outro' },
         ],
       },
       // ── Perguntas que só aparecem conforme a resposta anterior (showIf) ──
       {
-        id: 'trabalho_tipo',
-        label: 'Tipo de assunto trabalhista',
-        title: 'Qual é a situação no trabalho?',
-        help: 'Escolha a opção mais próxima. Os detalhes ficam para a conversa.',
+        id: 'trabalho_situacao',
+        label: 'Situação no emprego',
+        title: 'Você ainda trabalha nessa empresa?',
+        help: 'Escolha a opção que mais se aproxima.',
         type: 'single',
         required: true,
         icon: 'mdi-briefcase-outline',
         showIf: { question: 'area', is: ['trabalho'] },
         options: [
-          'Fui demitido(a) e tenho dúvidas sobre o que receber',
-          'Horas extras, adicional ou verbas não pagas',
-          'Falta de registro na carteira de trabalho',
-          'Assédio ou situação grave no ambiente de trabalho',
-          'Acidente ou doença relacionados ao trabalho',
-          'Sou empresa e preciso de orientação trabalhista',
+          'Sim, ainda trabalho',
+          'Fui demitido(a)',
+          'Pedi demissão',
+          'Sou empregador / empresa',
+        ],
+      },
+      {
+        id: 'trabalho_tipo',
+        label: 'Problema trabalhista',
+        title: 'O que aconteceu?',
+        help: 'Escolha a opção que mais se aproxima.',
+        type: 'single',
+        required: true,
+        icon: 'mdi-alert-circle-outline',
+        showIf: { question: 'area', is: ['trabalho'] },
+        options: [
+          'Não recebi verbas rescisórias ou valores devidos',
+          'Horas extras ou adicionais não pagos',
+          'Trabalhei sem carteira assinada',
+          'Assédio ou situação grave no trabalho',
+          'Acidente ou doença ligados ao trabalho',
+          'Preciso de orientação como empresa',
           'Outro / não sei',
         ],
       },
       {
+        id: 'trabalho_carteira',
+        label: 'Carteira assinada',
+        title: 'Você tinha carteira assinada?',
+        help: 'Escolha a opção que mais se aproxima.',
+        type: 'single',
+        required: true,
+        icon: 'mdi-card-account-details-outline',
+        showIf: { question: 'area', is: ['trabalho'] },
+        options: [
+          'Sim',
+          'Não',
+          'Só em parte do período',
+          'Não se aplica',
+        ],
+      },
+      {
         id: 'familia_tipo',
-        label: 'Tipo de assunto de família',
-        title: 'O que você precisa na área de família?',
-        help: 'Escolha a opção mais próxima do seu caso.',
+        label: 'Assunto de família',
+        title: 'O que você precisa resolver?',
+        help: 'Escolha a opção que mais se aproxima.',
         type: 'single',
         required: true,
         icon: 'mdi-account-heart-outline',
         showIf: { question: 'area', is: ['familia'] },
         options: [
-          'Divórcio ou dissolução de união estável',
+          'Divórcio ou fim de união estável',
           'Pensão alimentícia (pedir, revisar ou exonerar)',
           'Guarda e convivência com os filhos',
           'Inventário e partilha de bens',
@@ -366,28 +411,135 @@ export const siteConfig = reactive({
         ],
       },
       {
+        id: 'familia_filhos',
+        label: 'Filhos menores',
+        title: 'Há filhos menores envolvidos?',
+        help: 'Escolha a opção que mais se aproxima.',
+        type: 'single',
+        required: true,
+        icon: 'mdi-human-male-child',
+        showIf: { question: 'area', is: ['familia'] },
+        options: [
+          'Sim',
+          'Não',
+        ],
+      },
+      {
+        id: 'familia_acordo',
+        label: 'Acordo entre as partes',
+        title: 'Existe acordo entre as partes?',
+        help: 'Escolha a opção que mais se aproxima.',
+        type: 'single',
+        required: true,
+        icon: 'mdi-handshake-outline',
+        showIf: { question: 'area', is: ['familia'] },
+        options: [
+          'Sim, estamos de acordo',
+          'Não, há conflito',
+          'Em parte',
+          'Não sei',
+        ],
+      },
+      {
         id: 'civil_tipo',
-        label: 'Tipo de assunto civil',
-        title: 'O que você precisa na área civil?',
-        help: 'Escolha a opção mais próxima do seu caso.',
+        label: 'Assunto civil',
+        title: 'O que você precisa resolver?',
+        help: 'Escolha a opção que mais se aproxima.',
         type: 'single',
         required: true,
         icon: 'mdi-file-document-edit-outline',
         showIf: { question: 'area', is: ['civil'] },
         options: [
-          'Análise ou revisão de contrato',
+          'Analisar ou revisar um contrato',
           'Cobrança indevida ou dívida',
           'Indenização por danos',
-          'Problema de consumo (produto ou serviço)',
-          'Questões de imóvel, locação ou vizinhança',
+          'Problema com produto ou serviço (consumo)',
+          'Imóvel, locação ou vizinhança',
           'Outro / não sei',
         ],
       },
       {
+        id: 'civil_papeis',
+        label: 'Documentos do caso',
+        title: 'Você tem contrato ou comprovantes por escrito?',
+        help: 'Escolha a opção que mais se aproxima.',
+        type: 'single',
+        required: true,
+        icon: 'mdi-file-check-outline',
+        showIf: { question: 'area', is: ['civil'] },
+        options: [
+          'Sim, tenho tudo',
+          'Tenho alguns documentos',
+          'Não tenho documentos',
+        ],
+      },
+      {
+        id: 'civil_posicao',
+        label: 'Posição no caso',
+        title: 'Você é quem cobra ou quem está sendo cobrado(a)?',
+        help: 'Escolha a opção que mais se aproxima.',
+        type: 'single',
+        required: true,
+        icon: 'mdi-swap-horizontal',
+        showIf: { question: 'area', is: ['civil'] },
+        options: [
+          'Estou sendo cobrado(a) ou processado(a)',
+          'Quero cobrar ou reclamar algo',
+          'Quero apenas orientação preventiva',
+        ],
+      },
+      {
+        id: 'penal_papel',
+        label: 'Quem é o envolvido',
+        title: 'Quem é a pessoa envolvida no caso?',
+        help: 'Escolha a opção que mais se aproxima.',
+        type: 'single',
+        required: true,
+        icon: 'mdi-account-alert-outline',
+        showIf: { question: 'area', is: ['penal'] },
+        options: [
+          'Eu mesmo(a)',
+          'Um familiar',
+          'Um amigo ou outra pessoa',
+        ],
+      },
+      {
+        id: 'penal_fase',
+        label: 'Fase do caso',
+        title: 'Em que fase está o caso?',
+        help: 'Se não souber, marque “Não sei”. O advogado confere.',
+        type: 'single',
+        required: true,
+        icon: 'mdi-gavel',
+        showIf: { question: 'area', is: ['penal'] },
+        options: [
+          'Investigação / inquérito',
+          'Processo em andamento',
+          'Já houve sentença',
+          'Ainda não há investigação, preciso de orientação',
+          'Não sei',
+        ],
+      },
+      {
+        id: 'penal_preso',
+        label: 'Situação de prisão',
+        title: 'A pessoa está presa neste momento?',
+        help: 'Isso nos ajuda a priorizar o atendimento.',
+        type: 'single',
+        required: true,
+        icon: 'mdi-lock-alert-outline',
+        showIf: { question: 'area', is: ['penal'] },
+        options: [
+          'Sim',
+          'Não',
+          'Não sei',
+        ],
+      },
+      {
         id: 'saude_tipo',
-        label: 'Tipo de assunto de saúde',
-        title: 'O que aconteceu com a sua saúde ou tratamento?',
-        help: 'Escolha a opção mais próxima do seu caso.',
+        label: 'Assunto de saúde',
+        title: 'O que aconteceu?',
+        help: 'Escolha a opção que mais se aproxima.',
         type: 'single',
         required: true,
         icon: 'mdi-hospital-box-outline',
@@ -399,6 +551,36 @@ export const siteConfig = reactive({
           'Preciso de medicamento ou tratamento pelo SUS',
           'Demora em consulta, exame ou cirurgia',
           'Outro / não sei',
+        ],
+      },
+      {
+        id: 'saude_relatorio',
+        label: 'Relatório médico',
+        title: 'Você tem relatório médico indicando o tratamento?',
+        help: 'Escolha a opção que mais se aproxima.',
+        type: 'single',
+        required: true,
+        icon: 'mdi-file-document-outline',
+        showIf: { question: 'area', is: ['saude'] },
+        options: [
+          'Sim',
+          'Não, ainda não',
+          'Não sei',
+        ],
+      },
+      {
+        id: 'saude_urgente',
+        label: 'Urgência médica',
+        title: 'Há risco à saúde se o tratamento demorar?',
+        help: 'Isso ajuda a equipe a priorizar casos urgentes.',
+        type: 'single',
+        required: true,
+        icon: 'mdi-heart-pulse',
+        showIf: { question: 'area', is: ['saude'] },
+        options: [
+          'Sim, é urgente',
+          'Não é urgente',
+          'Não sei',
         ],
       },
       {
@@ -518,7 +700,7 @@ export const siteConfig = reactive({
     enabled: true,
     title: 'Artigos',
     eyebrow: 'Informação jurídica',
-    description: 'Conteúdos informativos sobre Direito do Trabalho, Família, Civil e Saúde.',
+    description: 'Conteúdos informativos sobre Direito do Trabalho, Família, Civil, Penal e Saúde.',
     showOnHome: true,
     disclaimer: 'Conteúdo informativo, de caráter geral. Não substitui a análise do caso por advogado(a).',
     posts: [
@@ -588,7 +770,7 @@ export const siteConfig = reactive({
     photo: '/media/teste.jpg', // CONFIRMAR: trocar pela foto do escritório/advogado
     photoAlt: 'Benedito Ribeiro Dias Advocacia',
     text: 'Sou Benedito Ribeiro Dias, advogado com mais de 18 anos de experiência em gestão empresarial, contratos, licitações, negociação estratégica e consultoria corporativa. Minha trajetória em empresas de construção civil, segurança patrimonial, facilities e prestação de serviços me deu uma visão prática das relações entre empresas, trabalhadores e administração pública. Sou graduado em Direito pela ESAMC Santos, onde fui representante de turma por nove semestres consecutivos. Acredito que o Direito deve ser acessível, claro e próximo das pessoas, por isso transformo conhecimento jurídico em orientação prática, contribuindo para a proteção de direitos, a prevenção de conflitos e a tomada de decisões.',
-    subtitle: 'Trabalho, Família, Civil e Saúde com ética, transparência e soluções seguras.',
+    subtitle: 'Trabalho, Família, Civil, Penal e Saúde com ética, transparência e soluções seguras.',
     cards: [
       {
         icon: 'fa-solid fa-handshake-angle',
@@ -690,6 +872,31 @@ export const siteConfig = reactive({
       ],
     },
     {
+      slug: 'direito-penal',
+      page: true,
+      title: 'Direito penal',
+      description: 'Defesa técnica em inquérito e processo criminal, com escuta atenta e acompanhamento em cada etapa.',
+      icon: 'fa-solid fa-scale-balanced',
+      pageTitle: 'Advogado criminalista em Itanhaém: defesa em inquérito e processo penal',
+      intro: 'Quando alguém é investigado ou acusado, orientação rápida e defesa técnica fazem diferença. O escritório ouve o caso com atenção e acompanha cada etapa.',
+      topics: [
+        'Orientação em inquérito policial',
+        'Defesa em processo criminal',
+        'Acompanhamento de audiências e prazos',
+        'Orientação a familiares de pessoas investigadas ou presas',
+      ],
+      faq: [
+        {
+          question: 'Quando devo procurar um advogado criminalista?',
+          answer: 'O quanto antes: ao receber uma intimação, ser chamado em uma delegacia ou saber de uma investigação. Quanto mais cedo, mais opções de defesa.',
+        },
+        {
+          question: 'O escritório garante o resultado do processo?',
+          answer: 'Não. O escritório atua com defesa técnica e transparência, mas o resultado depende das provas e da decisão da Justiça.',
+        },
+      ],
+    },
+    {
       slug: 'direito-a-saude',
       page: true,
       title: 'Direito à saúde',
@@ -769,7 +976,7 @@ export const siteConfig = reactive({
   faq: [
     {
       question: 'Quais serviços o escritório oferece?',
-      answer: 'O escritório atua em Direito do Trabalho, Família, Civil e Saúde, além de consultoria em contratos e negociação.',
+      answer: 'O escritório atua em Direito do Trabalho, Família, Civil, Penal e Saúde, além de consultoria em contratos e negociação.',
     },
     {
       question: 'Onde fica o escritório?',
@@ -786,6 +993,10 @@ export const siteConfig = reactive({
     {
       question: 'O escritório atua em questões de divórcio e pensão?',
       answer: 'Sim. O escritório atua em Direito de Família, incluindo divórcio, pensão alimentícia, guarda e inventário. Cada caso exige análise individual.',
+    },
+    {
+      question: 'O escritório atua em processos criminais?',
+      answer: 'Sim. O escritório atua em Direito Penal, com orientação em inquérito e defesa em processo criminal. Cada caso exige análise individual.',
     },
     {
       question: 'O escritório atende trabalhadores e empresas?',
@@ -824,18 +1035,18 @@ export const siteConfig = reactive({
   testimonials: [],
 
   seo: {
-    title: 'Benedito Ribeiro Dias Advocacia | Trabalho, Família, Civil e Saúde em Itanhaém',
-    description: 'Advogado em Itanhaém, Baixada Santista. Direito do Trabalho, Família, Civil e Saúde, com ética, transparência e orientação clara. OAB/SP 544.279.',
+    title: 'Benedito Ribeiro Dias Advocacia | Trabalho, Família, Civil, Penal e Saúde em Itanhaém',
+    description: 'Advogado em Itanhaém, Baixada Santista. Direito do Trabalho, Família, Civil, Penal e Saúde, com ética, transparência e orientação clara. OAB/SP 544.279.',
     // Endereço público do site (https://www.seudominio.com.br), sem barra no final.
     // Necessário para a imagem de compartilhamento, canonical e sitemap.xml.
     siteUrl: '', // CONFIRMAR: domínio do novo cliente
     ogImage: '/og-image.jpg', // CONFIRMAR: trocar pela imagem de compartilhamento do novo cliente
-    ogImageAlt: 'Benedito Ribeiro Dias Advocacia · Trabalho, Família, Civil e Saúde',
+    ogImageAlt: 'Benedito Ribeiro Dias Advocacia · Trabalho, Família, Civil, Penal e Saúde',
   },
 
   whatsappWidget: {
     messages: [
-      'Problemas no trabalho, na família, com contratos ou com o plano de saúde? Fale com o Dr. Benedito.',
+      'Dúvidas sobre trabalho, família, contratos, processo criminal ou plano de saúde? Fale com o Dr. Benedito.',
       'Ética, transparência e orientação jurídica clara em Itanhaém e região.',
     ],
     firstDelay: 12_000,
